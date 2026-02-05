@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Apeksha 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Quicksand:wght@400;600&family=Share+Tech&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Quicksand',sans-serif;
+  background:radial-gradient(circle at top,#fff0f6,#ffb6c1);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  position:relative;
+}
+.heart{position:absolute;pointer-events:none;font-size:20px;animation:floatUp 6s linear forwards;}
+@keyframes floatUp{from{transform:translateY(110vh) scale(.5);opacity:1}to{transform:translateY(-10vh) scale(1.3);opacity:0}}
+
+.name-float{
+  position:absolute;
+  top:6%;
+  font-size:46px;
+  font-family:'Archivo Black',sans-serif;
+  color:#ff4d6d;
+  animation:floatName 4s ease-in-out infinite;
+}
+@keyframes floatName{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+.container{
+  background:white;
+  padding:34px 26px;
+  border-radius:34px;
+  width:90%;
+  max-width:430px;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(255,77,109,.35);
+  z-index:10;
+}
+h1{color:#ff4d6d;font-size:28px;}
+
+#yesBtn{
+  width:100%;
+  padding:16px 0;
+  border:none;
+  border-radius:999px;
+  font-size:20px;
+  background:linear-gradient(135deg,#ff4d6d,#ff9ab5);
+  color:white;
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+#noBtn{
+  position:absolute;
+  width:90%;
+  max-width:430px;
+  padding:16px 0;
+  border:none;
+  border-radius:999px;
+  font-size:20px;
+  background:#ffe0e8;
+  color:#ff4d6d;
+  bottom:22%;
+  left:50%;
+  transform:translateX(-50%);
+  animation:wiggle 1.2s infinite;
+  transition: bottom 0.8s ease;
+  z-index:20;
+}
+@keyframes wiggle{
+  0%,100%{transform:translateX(-50%) rotate(0)}
+  25%{transform:translateX(-50%) rotate(2deg)}
+  75%{transform:translateX(-50%) rotate(-2deg)}
+}
+
+.letter{
+  display:none;
+  margin-top:28px;
+  font-size:19px;
+  font-family:'Share Tech',monospace;
+  white-space:pre-wrap;
+}
+
+.confetti{position:absolute;font-size:16px;animation:fall 3s linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<div class="name-float" id="nameFloat">Apeksha 💖</div>
+
+<div class="container">
+  <h1 id="mainTitle">Apne Gulaam Ko Swikaar Kariye😭😋</h1>
+  <button id="yesBtn">Haanjii 💖</button>
+  <div class="letter" id="letter">
+    <p id="letterText"></p>
+  </div>
+</div>
+
+<button id="noBtn">Jii Nahi 🙈</button>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/30/audio_4b0d1cfc47.mp3">
+</audio>
+<audio id="typeSound">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2f8c3f1b3d.mp3">
+</audio>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+let noDir=1;
+
+function moveNo(){
+  const currentBottom=parseInt(getComputedStyle(noBtn).bottom);
+  noBtn.style.bottom=(currentBottom + 40 * noDir)+"px";
+  noDir*=-1;
+}
+
+noBtn.addEventListener("click",moveNo);
+
+const yesBtn=document.getElementById("yesBtn");
+const letter=document.getElementById("letter");
+const letterText=document.getElementById("letterText");
+const music=document.getElementById("bgMusic");
+const typeSound=document.getElementById("typeSound");
+const nameFloat=document.getElementById("nameFloat");
+
+yesBtn.onclick=()=>{
+  yesBtn.style.display=noBtn.style.display="none";
+  document.getElementById("mainTitle").style.display="none";
+  nameFloat.style.display="none";
+  letter.style.display="block";
+  music.play();
+
+  typeLetter(
+`Yeh main chats pe bhi likh sakta tha lekin aapka hi nautankii hun😭
+
+Baby pehle to main bohot khush hun aapke saath aur hamesha aapke saath rahunga aur main aapse kabhi door nahi jaunga.
+Aur yeh sab faltu cheezein to aayengi jayengi hamlog lekin hamesha saath hi rahenge babyy.
+
+Aur main koshish karunga aane ka jaldii phir mast pyaaru kardijiyega😭.
+
+Aur aapka patidev aapko khaana khilayega, ghumne jaayega aapke saath, aapka purse aapke piche leke chalega😭.
+Aapko momos khilaane le jaunga aur bahut bahut ♾️ zyada pyaar karungaa. Ball party bhi jaana hai😋💋.
+
+Aur roz aapko kissi karunga, aapko sabkuch khareed ke dunga aur pyaaru karte rahunga.
+Aur aapka gulaam kabhi aapse door nahi jaa payega😭😋.
+
+I Love You So Much 💖
+Ummmmmaaaahhhhh💋💋😋`
+  );
+};
+
+function typeLetter(text){
+  let i=0;
+  letterText.textContent="";
+  const int=setInterval(()=>{
+    letterText.textContent+=text[i];
+    if(i%3===0){typeSound.currentTime=0;typeSound.play();}
+    if(++i>=text.length) clearInterval(int);
+  },45);
+}
+</script>
+
+</body>
+</html>
